@@ -1,0 +1,34 @@
+:root{--noite:#120d10;--vinho:#2a0a12;--bordo:#481522;--ouro:#b8935a;--claro:#d9b87c;--creme:#f1e5d4}
+*{box-sizing:border-box;margin:0}
+body{height:100vh;height:100dvh;overflow:hidden;background:var(--noite);color:var(--creme);font:500 1.15rem "Cormorant Garamond",serif;text-align:center}
+button{font:inherit;color:var(--creme);background:var(--vinho);border:1px solid var(--ouro);padding:5px 16px;cursor:pointer}
+#entrada{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;background:radial-gradient(var(--bordo),var(--noite) 75%);transition:opacity 1.2s,visibility 1.2s}
+#entrada::before{content:"";position:absolute;inset:18px;border:3px double var(--ouro);pointer-events:none}
+#entrada.fora{opacity:0;visibility:hidden}
+h1{font-weight:500;animation:surgir 2s}
+h1 small{display:block;font-size:1.3rem;letter-spacing:.7em;font-style:italic;text-align:left}
+h1 span{font:clamp(4rem,19vw,8rem)/1.2 "Great Vibes",cursive;color:var(--claro)}
+#cena,#cena svg{position:fixed;inset:0;width:100%;height:100%}
+#cena svg{overflow:visible;animation:surgir 1.2s}
+.p{transition:translate .5s}
+.h{cursor:pointer;outline:0;filter:drop-shadow(0 0 3px #d9b87c)}
+.h:hover,.h:focus-visible{filter:drop-shadow(0 0 10px #f1e5d4)}
+text{fill:var(--creme);font:italic 17px "Cormorant Garamond",serif;text-anchor:middle}
+.vento{animation:vento 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}
+.pisca{animation:pisca 3s infinite alternate}
+.voa{animation:voa 9s ease-in-out infinite alternate}
+.abre{transform-box:fill-box;transform-origin:center;transition:scale 1s;scale:.45}.aberta .abre{scale:1.3}
+nav{position:fixed;top:10px;left:10px;display:flex;gap:8px;z-index:2}
+#som{position:fixed;bottom:8px;left:50%;translate:-50%;z-index:2;display:flex;align-items:center;gap:10px;font-size:.85rem;line-height:1.1;white-space:nowrap;background:#120d10d0;padding:5px 10px;border:1px solid var(--ouro)}
+#vol{width:70px;accent-color:var(--ouro)}
+#aviso{position:fixed;top:58px;left:50%;translate:-50%;width:min(420px,90%);z-index:3;background:var(--creme);color:var(--vinho);padding:10px;border:3px double var(--ouro);opacity:0;pointer-events:none;transition:opacity .5s}
+#aviso.ver{opacity:1}
+dialog{margin:auto;width:min(380px,90%);background:var(--vinho);color:var(--creme);border:3px double var(--ouro);padding:22px;text-align:center}
+li{list-style:none;padding:3px}
+.frase{font:clamp(2.6rem,11vw,6rem)/1.5 "Cormorant Garamond",serif;letter-spacing:.12em;color:var(--claro);text-shadow:0 0 24px var(--ouro);position:fixed;inset:0;display:flex;flex-wrap:wrap;gap:0 .4em;align-content:center;justify-content:center;padding:20px}
+.frase span{opacity:0;animation:surgir 2.5s forwards}
+@keyframes surgir{from{opacity:0}to{opacity:1}}
+@keyframes vento{from{rotate:-3deg}to{rotate:3deg}}
+@keyframes pisca{to{opacity:.3}}
+@keyframes voa{to{translate:45px -60px}}
+@media(prefers-reduced-motion:reduce){.vento,.pisca,.voa{animation:none}}
