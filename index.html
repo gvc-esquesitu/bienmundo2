@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>pour mon bien-aimé</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<audio id="musica" src="assets/musica.mp3" loop preload="auto"></audio>
+<div id="entrada">
+  <h1><small>pour mon</small><span>bien-aimé</span></h1>
+  <p>un petit monde, rien que pour toi</p>
+  <button id="entrar">entrar</button>
+</div>
+<main id="cena" aria-live="polite"></main>
+<p id="aviso" role="status"></p>
+<nav><button data-ir="mapa">mapa</button><button id="diario">diário <b id="conta"></b></button></nav>
+<div id="som">
+  <button id="play" aria-label="tocar ou pausar">▶</button>
+  <span>Assassinos da Saudade<br><i>Baco Exu do Blues</i></span>
+  <input id="vol" type="range" min="0" max="1" step=".05" value=".7" aria-label="volume">
+</div>
+<dialog id="caderno"><h2>diário de exploração</h2><ul></ul><form method="dialog"><button>fechar</button></form></dialog>
+<script src="script.js"></script>
+</body>
+</html>
